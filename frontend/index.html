@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✓</div>
+            <h2>Complaint<br>Management</h2>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">⌂ Dashboard</a>
+            <a href="#records" class="nav-link">▤ My Complaints</a>
+            <a href="#about" class="nav-link">ⓘ About</a>
+            <a href="#contact" class="nav-link">✉ Contact</a>
+        </nav>
+
+        <div class="help-box">
+            <h3>Need Help?</h3>
+            <p>Contact Us</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Online Complaint Management System</h1>
+                <p>Submit, Track and Manage Your Complaints</p>
+            </div>
+            <div class="live-status">
+                <span></span> Live
+            </div>
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="stats">
+
+            <div class="stat-card total">
+                <div class="stat-icon">▤</div>
+                <div>
+                    <p>Total Complaints</p>
+                    <h2 id="totalCount">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card pending">
+                <div class="stat-icon">◷</div>
+                <div>
+                    <p>Pending</p>
+                    <h2 id="pendingCount">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card resolved">
+                <div class="stat-icon">✓</div>
+                <div>
+                    <p>Resolved</p>
+                    <h2 id="resolvedCount">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Complaint Form -->
+        <section class="panel">
+            <div class="panel-heading">
+                <h2>✈ Submit a Complaint</h2>
+            </div>
+
+            <form id="complaintForm" class="complaint-form">
+
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name"
+                        placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <input type="text" id="subject"
+                        placeholder="e.g. Network Issue" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description"
+                        placeholder="Describe your complaint..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    ✈ Submit Complaint
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Complaint Records -->
+        <section class="panel" id="records">
+
+            <div class="panel-heading records-heading">
+                <h2>▤ Complaint Records</h2>
+
+                <select id="statusFilter">
+                    <option value="All">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+
+            <div class="table-tools">
+                <input type="text" id="searchInput"
+                    placeholder="Search complaints...">
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Subject</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="complaintList">
+                        <tr>
+                            <td colspan="6">Loading complaints...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            Online Complaint Management System
+            <span>Built with HTML, CSS & Node.js</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

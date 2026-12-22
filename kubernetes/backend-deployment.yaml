@@ -1,0 +1,20 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: complaint-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: complaint-backend
+  template:
+    metadata:
+      labels:
+        app: complaint-backend
+    spec:
+      containers:
+        - name: backend
+          image: leegan02/complaint-backend:v1
+          ports:
+            - containerPort: 3000

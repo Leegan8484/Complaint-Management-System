@@ -1,0 +1,20 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: complaint-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: complaint-frontend
+  template:
+    metadata:
+      labels:
+        app: complaint-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: leegan02/complaint-frontend:v2
+          ports:
+            - containerPort: 80

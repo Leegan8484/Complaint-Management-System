@@ -1,0 +1,15 @@
+
+services:
+  backend:
+    image: leegan02/complaint-backend:v1
+    container_name: complaint-backend
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    image: leegan02/complaint-frontend:v1
+    container_name: complaint-frontend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
