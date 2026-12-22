@@ -1,4 +1,4 @@
-const API = "http://43.207.190.100:30001/complaints";
+const API = "http://13.113.123.85:30001/complaints";
 
 const form = document.getElementById("complaintForm");
 const complaintList = document.getElementById("complaintList");
