@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -57,12 +58,30 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                sh '''
+                    export KUBECONFIG=/var/lib/jenkins/.kube/config
+
+                    kubectl set image deployment/complaint-backend \
+                    backend=$BACKEND_IMAGE:$BUILD_NUMBER
+
+                    kubectl set image deployment/complaint-frontend \
+                    frontend=$FRONTEND_IMAGE:$BUILD_NUMBER
+
+                    kubectl rollout status deployment/complaint-backend
+                    kubectl rollout status deployment/complaint-frontend
+                '''
+            }
+        }
     }
 
     post {
         success {
-            echo 'Docker images built and pushed successfully!'
+            echo 'CI/CD pipeline completed successfully!'
         }
+
         failure {
             echo 'CI/CD pipeline failed. Check the console output.'
         }
